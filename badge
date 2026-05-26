@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quest Site</title>
+</head>
+<body>
+
+<h1>Answer questions</h1>
+
+<p>Q1: 2 + 2 = ?</p>
+<input id="q1">
+
+<p>Q2: Capital of France?</p>
+<input id="q2">
+
+<button onclick="claim()">Claim Badge</button>
+
+<p id="result"></p>
+
+<script>
+function claim() {
+  let q1 = document.getElementById("q1").value;
+  let q2 = document.getElementById("q2").value;
+
+  if (q1 === "4" && q2.toLowerCase() === "paris") {
+    // выдаём код
+    let code = Math.floor(Math.random() * 90000) + 10000;
+
+    localStorage.setItem("code", code);
+
+    document.getElementById("result").innerText =
+      "Your code: " + code + " (use in Roblox game)";
+  } else {
+    document.getElementById("result").innerText =
+      "Wrong answers!";
+  }
+}
+</script>
+
+</body>
+</html>
